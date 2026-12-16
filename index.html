@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Darshan PN — Python Developer & Full-Stack Builder. Portfolio featuring Face Recognition Attendance System, AI Chatbot, E-Commerce Website, and Personal Expense Management System." />
+  <title>Darshan PN — Python Developer &amp; Full-Stack Builder</title>
+
+  <!-- Modern editorial & monospace fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      const pref = localStorage.getItem("theme-preference") || "system";
+      const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const resolved = pref === "system" ? (sysDark ? "dark" : "light") : pref;
+      document.documentElement.dataset.theme = resolved;
+      document.documentElement.dataset.themePref = pref;
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- Subtle animated ambient background & cursor glow -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="Darshan PN Home">
+        <span class="brand-mark">DP</span>
+        <span class="brand-text">Darshan<span class="accent">.</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-switcher" role="group" aria-label="Color theme">
+          <button
+            type="button"
+            class="theme-btn"
+            data-theme-value="system"
+            title="System theme"
+            aria-label="System theme"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="theme-btn"
+            data-theme-value="dark"
+            title="Dark theme"
+            aria-label="Dark theme"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="theme-btn"
+            data-theme-value="light"
+            title="Light theme"
+            aria-label="Light theme"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </button>
+        </div>
+        <a href="#contact" class="btn btn-sm btn-outline">Let&rsquo;s Talk</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#education" class="mobile-link">Education</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Available for Python &amp; Full-Stack Opportunities</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I&rsquo;m <span class="gradient-text">Darshan PN</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            I build practical, database-driven web applications, computer-vision tools,
+            and AI-powered assistants using <strong>Python</strong>, <strong>Flask</strong>,
+            <strong>MySQL</strong>, <strong>HTML</strong>, and <strong>CSS</strong> &mdash;
+            combining clean engineering with a B.Com analytical mindset from BCU University.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/pndarshan248-creator" target="_blank" rel="noopener noreferrer"
+              class="social-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/darshan-pn-0040b9218" target="_blank" rel="noopener noreferrer"
+              class="social-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a href="mailto:pnadrshan248@gmail.com" class="social-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>Email</span>
+            </a>
+
+            <a href="tel:7204510389" class="social-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Phone</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Developer Terminal Card -->
+        <aside class="hero-card reveal" data-tilt>
+          <div class="terminal-window">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">darshan_profile.py</span>
+            </div>
+            <pre class="terminal-body"><code><span class="kw">class</span> <span class="cls">Developer</span>:
+    <span class="fn">def</span> <span class="fn">__init__</span>(<span class="param">self</span>):
+        <span class="param">self</span>.name = <span class="str">"Darshan PN"</span>
+        <span class="param">self</span>.role = <span class="str">"Python Developer"</span>
+        <span class="param">self</span>.degree = <span class="str">"B.Com @ BCU University","pursuing MCA @ Chanakay University"</span>
+        <span class="param">self</span>.stack = [
+            <span class="str">"Python"</span>, <span class="str">"Flask"</span>, <span class="str">"MySQL"</span>,
+            <span class="str">"AWS DevOps"</span>, <span class="str">"Linux"</span>, <span class="str">"Shell Scripting"</span>,
+            <span class="str">"HTML5"</span>, <span class="str">"CSS3"</span>, <span class="str">"OpenCV"</span>
+        ]
+
+    <span class="fn">def</span> <span class="fn">focus</span>(<span class="param">self</span>):
+        <span class="kw">return</span> <span class="str">"Building real-world apps &amp; AI tools"</span></code></pre>
+            <div class="terminal-footer">
+              <div class="stat-box">
+                <span class="stat-value">4+</span>
+                <span class="stat-label">Core Projects</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value">Python</span>
+                <span class="stat-label">Primary Stack</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value">MySQL</span>
+                <span class="stat-label">Data Layer</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Scrolling Tech Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>PYTHON</span><span>&bull;</span>
+        <span>FLASK</span><span>&bull;</span>
+        <span>MYSQL</span><span>&bull;</span>
+        <span>AWS DEVOPS</span><span>&bull;</span>
+        <span>LINUX</span><span>&bull;</span>
+        <span>SHELL SCRIPTING</span><span>&bull;</span>
+        <span>HTML5</span><span>&bull;</span>
+        <span>CSS3</span><span>&bull;</span>
+        <span>OPENCV</span><span>&bull;</span>
+        <span>AI APIS</span><span>&bull;</span>
+        <span>GIT &amp; GITHUB</span><span>&bull;</span>
+        <span>PYTHON</span><span>&bull;</span>
+        <span>FLASK</span><span>&bull;</span>
+        <span>MYSQL</span><span>&bull;</span>
+        <span>AWS DEVOPS</span><span>&bull;</span>
+        <span>LINUX</span><span>&bull;</span>
+        <span>SHELL SCRIPTING</span><span>&bull;</span>
+        <span>HTML5</span><span>&bull;</span>
+        <span>CSS3</span><span>&bull;</span>
+        <span>OPENCV</span><span>&bull;</span>
+        <span>AI APIS</span><span>&bull;</span>
+        <span>GIT &amp; GITHUB</span><span>&bull;</span>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 / ABOUT ME</span>
+          <h2 class="section-title">Bridging Business Logic &amp; Software Engineering</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy glass-card reveal">
+            <p>
+              I am <strong>Darshan PN</strong>, a passionate <strong>Python Developer</strong>
+              with a <strong>Bachelor of Commerce (B.Com)</strong> degree from
+              <strong>BCU University</strong>. My commerce background gives me a strong grasp
+              of financial workflows, business operations, and structured data &mdash; which I
+              translate directly into reliable software systems.
+            </p>
+            <p>
+              From automating attendance with computer vision (OpenCV + MySQL) to creating
+              Flask-powered AI chatbots, e-commerce platforms, and personal finance trackers,
+              I enjoy turning everyday challenges into clean, functional applications.
+            </p>
+          </div>
+
+          <div class="about-highlights reveal">
+            <div class="highlight-item glass-card">
+              <span class="highlight-num">01</span>
+              <div>
+                <h3>Backend &amp; Database Focus</h3>
+                <p>Writing modular Python &amp; Flask backends backed by structured MySQL schemas.</p>
+              </div>
+            </div>
+            <div class="highlight-item glass-card">
+              <span class="highlight-num">02</span>
+              <div>
+                <h3>Applied AI &amp; Vision</h3>
+                <p>Integrating OpenCV face recognition and modern AI APIs into practical tools.</p>
+              </div>
+            </div>
+            <div class="highlight-item glass-card">
+              <span class="highlight-num">03</span>
+              <div>
+                <h3>Clean Web Interfaces</h3>
+                <p>Crafting responsive, accessible layouts using semantic HTML5 and modern CSS3.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 / CAPABILITIES</span>
+          <h2 class="section-title">Technical Skills &amp; Toolbox</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card glass-card reveal">
+            <div class="skill-icon">&lt;/&gt;</div>
+            <h3>Backend &amp; Python</h3>
+            <p>Building APIs, server logic, automation scripts, and intelligent workflows.</p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">Flask</span>
+              <span class="tag">REST APIs</span>
+              <span class="tag">AI API Integration</span>
+              <span class="tag">OOP</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card reveal">
+            <div class="skill-icon">&#9670;</div>
+            <h3>Frontend &amp; Styling</h3>
+            <p>Designing responsive, modern web pages with clean typography and smooth motion.</p>
+            <div class="tag-list">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">Flexbox &amp; Grid</span>
+              <span class="tag">Responsive UI</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card reveal">
+            <div class="skill-icon">&#9783;</div>
+            <h3>Database &amp; Computer Vision</h3>
+            <p>Managing relational data models and real-time image recognition pipelines.</p>
+            <div class="tag-list">
+              <span class="tag">MySQL</span>
+              <span class="tag">SQL Queries</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">CRUD Systems</span>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card reveal">
+            <div class="skill-icon">&#9881;</div>
+            <h3>Cloud, DevOps &amp; Tools</h3>
+            <p>Automating tasks, managing Linux environments, and deploying cloud-ready workflows.</p>
+            <div class="tag-list">
+              <span class="tag">AWS DevOps</span>
+              <span class="tag">Linux</span>
+              <span class="tag">Shell Scripting</span>
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">VS Code</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">03 / SELECTED WORK</span>
+          <h2 class="section-title">Featured Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card glass-card reveal" data-project="attendance">
+            <div class="project-top">
+              <span class="project-index">01</span>
+              <span class="project-category">Computer Vision</span>
+            </div>
+            <h3>Face Recognition Attendance System</h3>
+            <p>
+              Automated attendance tracking application that detects and recognizes
+              registered faces via camera input and logs verified attendance records
+              directly into MySQL.
+            </p>
+            <ul class="project-points">
+              <li>Recognize registered faces accurately in real time.</li>
+              <li>Automatically record attendance with date &amp; timestamps.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">MySQL</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn-link open-modal" type="button" data-project="attendance">
+                Inspect Architecture &rarr;
+              </button>
+              <a href="https://github.com/pndarshan248-creator" target="_blank" rel="noopener noreferrer"
+                class="btn-link muted">
+                GitHub &nearr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card glass-card reveal" data-project="chatbot">
+            <div class="project-top">
+              <span class="project-index">02</span>
+              <span class="project-category">AI Web App</span>
+            </div>
+            <h3>AI Chatbot</h3>
+            <p>
+              An interactive conversational assistant built with Python and Flask that
+              connects to an AI API to understand prompts and deliver fast, helpful
+              answers to user questions.
+            </p>
+            <ul class="project-points">
+              <li>Interactive chatbot interface for natural Q&amp;A.</li>
+              <li>Answers user questions dynamically via AI API integration.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">Flask</span>
+              <span class="tag">AI API</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn-link open-modal" type="button" data-project="chatbot">
+                Inspect Architecture &rarr;
+              </button>
+              <a href="https://github.com/pndarshan248-creator" target="_blank" rel="noopener noreferrer"
+                class="btn-link muted">
+                GitHub &nearr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card glass-card reveal" data-project="ecommerce">
+            <div class="project-top">
+              <span class="project-index">03</span>
+              <span class="project-category">Full-Stack Web</span>
+            </div>
+            <h3>E-Commerce Website</h3>
+            <p>
+              End-to-end online store built on Flask and MySQL featuring structured
+              product catalogs, persistent shopping cart management, and secure user
+              authentication.
+            </p>
+            <ul class="project-points">
+              <li>Product listings and interactive shopping cart.</li>
+              <li>User login and registration backed by MySQL.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">Flask</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">MySQL</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn-link open-modal" type="button" data-project="ecommerce">
+                Inspect Architecture &rarr;
+              </button>
+              <a href="https://github.com/pndarshan248-creator" target="_blank" rel="noopener noreferrer"
+                class="btn-link muted">
+                GitHub &nearr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card glass-card reveal" data-project="expense">
+            <div class="project-top">
+              <span class="project-index">04</span>
+              <span class="project-category">FinTech Utility</span>
+            </div>
+            <h3>Personal Expense Management System</h3>
+            <p>
+              A personal finance tracking system designed to help users stay on top of
+              their money by logging cash flow, setting spending limits, and monitoring
+              monthly savings goals.
+            </p>
+            <ul class="project-points">
+              <li>Track income, daily expenses, and savings cleanly.</li>
+              <li>Monitor and manage monthly budgets effectively.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn-link open-modal" type="button" data-project="expense">
+                Inspect Architecture &rarr;
+              </button>
+              <a href="https://github.com/pndarshan248-creator" target="_blank" rel="noopener noreferrer"
+                class="btn-link muted">
+                GitHub &nearr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 / EDUCATION</span>
+          <h2 class="section-title">Academic Foundation</h2>
+        </div>
+
+        <div class="education-card glass-card reveal">
+          <div class="edu-badge">Bachelor&rsquo;s Degree</div>
+          <div class="edu-main">
+            <div>
+              <h3>Bachelor of Commerce (B.Com)</h3>
+              <p class="edu-school">BCU University (Bengaluru City University)</p>
+            </div>
+            <span class="edu-tag">Commerce &amp; Technology</span>
+          </div>
+          <p class="edu-desc">
+            Completed undergraduate studies in commerce, building a strong foundation in
+            accounting, financial management, and business analytics &mdash; skills that
+            pair naturally with Python backend development and database architecture.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">05 / GET IN TOUCH</span>
+          <h2 class="section-title">Let&rsquo;s Build Something Useful</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info glass-card reveal">
+            <h3>Direct Contact</h3>
+            <p class="contact-lead">
+              Open to Python Developer internships, junior software roles, and freelance
+              web or automation projects. Reach out directly anytime.
+            </p>
+
+            <div class="contact-items">
+              <div class="contact-row">
+                <a href="mailto:pnadrshan248@gmail.com" class="contact-row-main" aria-label="Send email to pnadrshan248@gmail.com">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value">pnadrshan248@gmail.com</span>
+                  </div>
+                </a>
+                <button type="button" class="copy-btn" data-copy="pnadrshan248@gmail.com"
+                  aria-label="Copy email address">
+                  Copy
+                </button>
+              </div>
+
+              <div class="contact-row">
+                <a href="tel:7204510389" class="contact-row-main" aria-label="Call 7204510389">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="contact-label">Phone</span>
+                    <span class="contact-value">7204510389</span>
+                  </div>
+                </a>
+                <button type="button" class="copy-btn" data-copy="7204510389" aria-label="Copy phone number">
+                  Copy
+                </button>
+              </div>
+
+              <div class="contact-row">
+                <a href="https://www.linkedin.com/in/darshan-pn-0040b9218" target="_blank" rel="noopener noreferrer"
+                  class="contact-row-main" aria-label="Open LinkedIn profile">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="contact-label">LinkedIn</span>
+                    <span class="contact-value">linkedin.com/in/darshan-pn-0040b9218</span>
+                  </div>
+                </a>
+              </div>
+
+              <div class="contact-row">
+                <a href="https://github.com/pndarshan248-creator" target="_blank" rel="noopener noreferrer"
+                  class="contact-row-main" aria-label="Open GitHub profile">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="contact-label">GitHub</span>
+                    <span class="contact-value">github.com/pndarshan248-creator</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form glass-card reveal" id="contactForm" action="https://formspree.io/f/mdezddze"
+            method="POST">
+            <h3>Send a Message</h3>
+            <div class="form-group">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" name="name" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="senderEmail">Your Email</label>
+              <input type="email" id="senderEmail" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="message" rows="4"
+                placeholder="Tell me about your project or opportunity..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Send Message</button>
+            <p class="form-note" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Darshan PN</p>
+      <div class="footer-links">
+        <a href="https://github.com/pndarshan248-creator" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/darshan-pn-0040b9218" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+        </a>
+        <a href="mailto:pnadrshan248@gmail.com" aria-label="Email" title="pnadrshan248@gmail.com">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </a>
+        <a href="tel:7204510389" aria-label="Phone" title="7204510389">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <span class="section-kicker" id="modalCategory">PROJECT</span>
+      <h3 id="modalTitle">Project Title</h3>
+      <p id="modalSummary" class="modal-summary"></p>
+      <div class="modal-block">
+        <h4>Key Highlights</h4>
+        <ul id="modalHighlights"></ul>
+      </div>
+      <div class="modal-block">
+        <h4>Tech Stack</h4>
+        <div id="modalTags" class="tag-list"></div>
+      </div>
+      <div class="modal-footer">
+        <a href="https://github.com/pndarshan248-creator" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary">
+          View on GitHub &nearr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
